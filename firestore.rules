@@ -23,6 +23,17 @@ service cloud.firestore {
         && validName();
       allow list, delete: if false;
     }
+    match /users/{uid}/entitlements/{courseId} {
+      allow get: if verifiedOwner(uid);
+      allow list, create, update, delete: if false;
+    }
+    match /courses/{courseId} {
+      allow get: if request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid)/entitlements/$(courseId))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)/entitlements/$(courseId)).data.status == 'paid';
+      allow list, create, update, delete: if false;
+    }
     match /{document=**} { allow read, write: if false; }
   }
 }
