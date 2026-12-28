@@ -23,7 +23,6 @@
 
 /* Grain is behind artwork only; no texture over the brand, labels, or controls. */
 .art:before,.print:after{background-image:url("brand/riso-grain.jpg");background-size:380px 380px;background-repeat:repeat;opacity:.8;mix-blend-mode:multiply;z-index:0}.art:after{content:none}.art,.print{isolation:isolate}.tarot,.book,.deck,.coursecover{z-index:1}.tarot.right{z-index:2}.art-label{z-index:4}.print.dark:after{mix-blend-mode:screen;opacity:.10}.print.alt:after{opacity:.68}.book .orbit img{display:block}
-
 /* Fotografías de cartas: textura propia, sin superposición ni recorte. */
 .print.card-art{height:auto;aspect-ratio:3/2;display:block}.print.card-art:after{content:none}.card-art img{display:block;width:100%;height:100%;object-fit:contain}
 /* El umbral: ilustración de portada, sin tramas CSS adicionales. */
@@ -37,12 +36,52 @@
 .art.hero-umbral{grid-area:art;min-width:0;min-height:0;aspect-ratio:auto;position:relative}
 .hero-umbral img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 @media(max-width:780px){.hero{grid-template-areas:"eyebrow" "copy" "art";row-gap:24px}.art.hero-umbral{aspect-ratio:4/5;max-height:none}}
+
+/* El método: lectura editorial con la carta siempre a mano en escritorio. */
+.method{border-top:1px solid var(--line);padding:clamp(48px,7vw,88px) 0}
+.method-head{margin-bottom:clamp(28px,4vw,48px)}
+.method-head h2{max-width:18ch}
+.method-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(28px,6vw,82px);align-items:start}
+.method-figure{margin:0;position:sticky;top:104px;min-width:0}
+.method-figure img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100svh - 137px);margin-inline:auto;border:1px solid var(--ink);object-fit:contain}
+.method-reading{min-width:0;max-width:65ch}
+.method-entry{padding:25px 0 30px;border-top:1px solid var(--line)}
+.method-entry:first-child{padding-top:0;border-top:0}
+.method-entry h3{font-size:clamp(1.5rem,2.65vw,2.2rem);line-height:1.12;letter-spacing:-.025em;margin-bottom:16px}
+.method-entry p{font-size:clamp(1rem,1.4vw,1.125rem);line-height:1.65;margin:0 0 13px}
+.method-entry p:last-child{margin-bottom:0}
+.method-conclusion{font-family:var(--title);font-size:clamp(1.35rem,2.2vw,1.85rem);font-weight:600;line-height:1.3;letter-spacing:-.02em;border-left:4px solid var(--coral);padding:4px 0 4px 20px;margin-top:12px}
+@media(max-width:780px){.method-grid{grid-template-columns:1fr;gap:32px}.method-figure{position:static}.method-figure img{width:min(100%,420px);max-height:none}.method-entry{padding:22px 0 26px}.method-entry h3{font-size:1.65rem}.method-conclusion{margin-top:8px}}
 </style>
 </head>
 <body>
 <header class="header"><nav class="wrap" aria-label="Principal"><a class="brand" href="#inicio" aria-label="Arcana Narrativa, inicio"><img src="brand/brand-horizontal.svg" alt="Arcana Narrativa" width="160" height="50"></a></nav></header>
 <main id="inicio" class="wrap">
 <div class="hero"><span class="mono eyebrow">Tarot + escritura creativa</span><div class="hero-copy"><h1><strong>Sacá una carta.</strong><br><span class="headline-light">Destrabá tu historia.</span></h1><p class="intro">Una academia de escritura creativa para el desarrollo de proyectos: usá las imágenes del tarot para salir de la página en blanco, ordenar ideas y sostener tu texto hasta el punto final.</p></div><div class="art hero-umbral"><img src="brand/el-umbral-vertical.jpg" alt="Carta risográfica con un sol coral, un arco azul oscuro y una escalera verde agua que invita a entrar en una historia." width="960" height="1200" fetchpriority="high" decoding="async"></div></div>
+<section class="method" id="metodo" aria-labelledby="method-title">
+  <div class="method-head"><h2 id="method-title">De una imagen a una historia.</h2></div>
+  <div class="method-grid">
+    <figure class="method-figure">
+      <img src="brand/el-mago.webp" width="1365" height="2048" loading="lazy" decoding="async" alt="El Mago, arcano I. Ilustración risográfica de un personaje con una vara y una mesa con distintos objetos, en coral, azul oscuro y crema.">
+    </figure>
+    <div class="method-reading">
+      <article class="method-entry">
+        <h3>«Tengo mil ideas sueltas, ¿por dónde arranco?»</h3>
+        <p>Cuando un proyecto se frena, casi nunca es por falta de ideas: es porque te quedás mirando siempre el mismo rincón.</p>
+        <p>Sobre la mesa del Mago hay de todo desparramado: cubiletes, monedas, dos hojas curvas y una bolsa abierta. Empezar un proyecto suele parecerse a ese desorden. El sistema de cartas te saca del «todo al mismo tiempo» y te obliga a elegir: así como el personaje sostiene una sola cosa en cada mano, vos aislás un único elemento concreto y abrís la escena por ahí. El resto espera.</p>
+      </article>
+      <article class="method-entry">
+        <h3>«Escribo, pero me queda correcto y plano. ¿Qué le falta?»</h3>
+        <p>Si te quedás con el rótulo fácil («El Mago es talento y nuevos comienzos»), el párrafo se apaga. Acá miramos lo que no cierra: la mesa amarilla muestra solo tres patas y la bolsa quedó abierta hacia el borde, como descuidada. Esa anomalía chiquita te regala fricción al instante —algo que parece firme pero cojea, algo importante que nadie está vigilando— sin necesidad de explicarlo en abstracto.</p>
+      </article>
+      <article class="method-entry">
+        <h3>«Llegué a la mitad y no sé cómo seguir. ¿Para dónde va esto?»</h3>
+        <p>Mirá la dirección de los ojos: sus manos siguen trabajando, pero él apunta la vista hacia la izquierda, afuera del marco. Cuando el borrador se empantana, esa sola pista abre el próximo movimiento: ¿qué está pasando justo afuera de lo que venís contando?, ¿a quién está esperando tu personaje?, ¿qué entra por ese costado en la escena que sigue?</p>
+      </article>
+      <p class="method-conclusion">De eso se trata Arcana Narrativa: mirar mejor una imagen para tomar decisiones reales sobre tu proyecto, desde la primera línea hasta el punto final.</p>
+    </div>
+  </div>
+</section>
 <section id="coleccion"><div class="sectionhead"><h2>La editorial.</h2><p>Herramientas para escribir, jugar y descubrir nuevas formas de mirar.</p></div><div class="catalog">
 <article class="product"><div class="print card-art"><img src="brand/carta-parrafo.jpg" alt="Carta risográfica con símbolo de párrafo" width="960" height="640" loading="lazy" decoding="async"></div><div class="product-info"><span class="mono">PDF · Cuadernos</span><h3>Cuadernos de consignas</h3><p>Ejercicios y disparadores para comenzar o volver a un texto.</p><button class="btn" data-product="Cuadernos de consignas">Explorar ↗</button></div></article>
 <article class="product"><div class="print alt card-art"><img src="brand/carta-comillas.jpg" alt="Carta risográfica con comillas españolas" width="960" height="640" loading="lazy" decoding="async"></div><div class="product-info"><span class="mono">Digital · Print &amp; Play</span><h3>Edición Semilla</h3><p>22 arcanos mayores para imprimir, recortar y llevar a tus historias.</p><button class="btn" data-product="Edición Semilla">Explorar ↗</button></div></article>
