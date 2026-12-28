@@ -29,12 +29,20 @@
 /* El umbral: ilustración de portada, sin tramas CSS adicionales. */
 .art.hero-umbral{display:block;min-height:0;aspect-ratio:1/1;background:var(--coral)}.art.hero-umbral:before,.art.hero-umbral:after{content:none}.hero-umbral img{display:block;width:100%;height:100%;object-fit:contain}
 .hero h1 strong{font-weight:800}.hero h1 .headline-light{font-weight:300;text-decoration:none}
+/* Portada adaptable: la imagen comparte el alto del título y la bajada. */
+.hero{grid-template-areas:"eyebrow eyebrow" "copy art";align-items:stretch;row-gap:21px}
+.hero .eyebrow{grid-area:eyebrow;margin:0}
+.hero-copy{grid-area:copy;min-width:0}
+.hero-copy .intro{margin-bottom:0}
+.art.hero-umbral{grid-area:art;min-width:0;min-height:0;aspect-ratio:auto;position:relative}
+.hero-umbral img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+@media(max-width:780px){.hero{grid-template-areas:"eyebrow" "copy" "art";row-gap:24px}.art.hero-umbral{aspect-ratio:4/5;max-height:none}}
 </style>
 </head>
 <body>
 <header class="header"><nav class="wrap" aria-label="Principal"><a class="brand" href="#inicio" aria-label="Arcana Narrativa, inicio"><img src="brand/brand-horizontal.svg" alt="Arcana Narrativa" width="160" height="50"></a></nav></header>
 <main id="inicio" class="wrap">
-<div class="hero"><div><span class="mono eyebrow">Tarot + escritura creativa</span><h1><strong>Sacá una carta.</strong><br><span class="headline-light">Destrabá tu historia.</span></h1><p class="intro">Una academia de escritura creativa para el desarrollo de proyectos: usá las imágenes del tarot para salir de la página en blanco, ordenar ideas y sostener tu texto hasta el punto final.</p></div><div class="art hero-umbral"><img src="brand/el-umbral.jpg" alt="Carta risográfica con un sol coral, un arco azul oscuro y una escalera verde agua que invita a entrar en una historia." width="960" height="960" fetchpriority="high" decoding="async"></div></div>
+<div class="hero"><span class="mono eyebrow">Tarot + escritura creativa</span><div class="hero-copy"><h1><strong>Sacá una carta.</strong><br><span class="headline-light">Destrabá tu historia.</span></h1><p class="intro">Una academia de escritura creativa para el desarrollo de proyectos: usá las imágenes del tarot para salir de la página en blanco, ordenar ideas y sostener tu texto hasta el punto final.</p></div><div class="art hero-umbral"><img src="brand/el-umbral-vertical.jpg" alt="Carta risográfica con un sol coral, un arco azul oscuro y una escalera verde agua que invita a entrar en una historia." width="960" height="1200" fetchpriority="high" decoding="async"></div></div>
 <section id="coleccion"><div class="sectionhead"><h2>La editorial.</h2><p>Herramientas para escribir, jugar y descubrir nuevas formas de mirar.</p></div><div class="catalog">
 <article class="product"><div class="print card-art"><img src="brand/carta-parrafo.jpg" alt="Carta risográfica con símbolo de párrafo" width="960" height="640" loading="lazy" decoding="async"></div><div class="product-info"><span class="mono">PDF · Cuadernos</span><h3>Cuadernos de consignas</h3><p>Ejercicios y disparadores para comenzar o volver a un texto.</p><button class="btn" data-product="Cuadernos de consignas">Explorar ↗</button></div></article>
 <article class="product"><div class="print alt card-art"><img src="brand/carta-comillas.jpg" alt="Carta risográfica con comillas españolas" width="960" height="640" loading="lazy" decoding="async"></div><div class="product-info"><span class="mono">Digital · Print &amp; Play</span><h3>Edición Semilla</h3><p>22 arcanos mayores para imprimir, recortar y llevar a tus historias.</p><button class="btn" data-product="Edición Semilla">Explorar ↗</button></div></article>
